@@ -1,20 +1,18 @@
-# Transformation reference
+# Running the transformation pipeline
 
-## Project scope
+This page explains how to configure and run the `lynx` command, inspect its results, and run individual stages. For the motivation and conceptual approach, see [Problem and methodology](https://github.com/matteoLorenzini/source-data-transformer/wiki/Problem-and-Methodology).
 
-This repository supports a data harmonization workflow for cultural heritage records curated by the Lynx Research Unit at IMT.
+## Before running
 
-The source data are maintained in Google Sheets. The goal of this project is to transform and normalize those tabular records into structured export files that can be used as a preparation step before semantic modeling in CIDOC-CRM.
+Install [uv](https://docs.astral.sh/uv/) and Python 3.12 or newer, then clone and install this repository:
 
-## Why this exists
+```bash
+git clone https://github.com/matteoLorenzini/source-data-transformer.git
+cd source-data-transformer
+uv sync
+```
 
-Before CIDOC-CRM modeling, source data usually need to be:
-
-- consolidated from spreadsheet structures;
-- cleaned and normalized into consistent values;
-- exported in machine-readable formats that are easier to validate and map.
-
-This repository covers that pre-modeling stage.
+By default, [config/lynx.yaml](https://github.com/matteoLorenzini/source-data-transformer/blob/main/config/lynx.yaml) expects `lynx_dataset` next to this repository. Supply the configured source data and registries, or change the paths and dataset files to match your setup. For `--extract`, also install the separate [entity-extraction project](https://github.com/matteoLorenzini/entity-extraction) and set `paths.entity_extraction`. Private Google Sheets need credentials; the places stage can use a local GeoNames dump for coordinates.
 
 ## Workflows
 
@@ -91,6 +89,8 @@ Without installing, `PYTHONPATH=src python -m lynx ...` works the same.
 | 5 publish | copy of the RDF to a folder (e.g. a new `lynx_dataset/processed_data/.../vX.Y`) | `publish` or `--publish` |
 
 Each run writes `<output_dir>/<dataset>/<date_time>/` with `1_xml/`, `2_persons/`, `3_rdf/`, `4_places/` (one sub-folder per worksheet) and a `report.md` with the results, the files, what to review (candidates, conflicts) and the warnings; `<output_dir>/<dataset>/latest` points to the last run. `--output-dir DIR` changes the output folder for one run. A failing stage stops the dataset with the error; `--all` stops at the first failing dataset.
+
+After a run, inspect `report.md` and the candidate and conflict files it identifies. Confirm ambiguous matches in the relevant registries and rerun the affected datasets; review the resulting XML and RDF before publishing. See [Person reconciliation](#person-reconciliation), [GND and Wikidata](#filling-missing-person-data-from-the-gnd-and-wikidata), and [Places](#workflow-4-places) for the corresponding decisions and files.
 
 ### Configuration
 
