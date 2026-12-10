@@ -24,7 +24,7 @@ uv run lynx run person                  # one dataset end to end
 uv run lynx run --all                   # every dataset, in the order of lynx.yaml
 uv run lynx run person --extract        # invoke the separate entity-extraction project first
 uv run lynx run person --offline        # no GND/Wikidata requests (registry and cache only)
-uv run lynx run us_sabaudia --source "~/lynx/US.xlsx::US_data_SAS2"   # another source, one worksheet
+uv run lynx run stratigraphic_unit --source "~/lynx/US.xlsx::US_data_SAS2"   # another source, one worksheet
 uv run lynx run --all --dry-run         # show the stages without running them
 ```
 
