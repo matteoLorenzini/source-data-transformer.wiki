@@ -23,7 +23,7 @@ Spreadsheets are the right tool for data entry, but they cannot express that the
 | `places` | Places and sites, plus places named in the texts | `E53_Place` (GeoNames coordinates) |
 | `person` | Sperlonga persons, persons found in biographies, artwork authors | `E21_Person`, timeline of events |
 | `artwork` | Ansaldi collection | `E22_Human-Made_Object`, `E36_Visual_Item` for photographs |
-| `scheda_catalogo` | Sperlonga catalogue records | `E18_Physical_Thing` and relations |
+| `artifacts` | Sperlonga catalogue records | `E18_Physical_Thing` and relations |
 | `us_sabaudia` | Sabaudia stratigraphic units (schede US) | `A8` stratigraphic units (CRMarchaeo) and relations |
 | `archival_magnani` | Archivio Storico Magnani | `E78_Curated_Holding` units and `E22` components, following the SARI archival unit model |
 
