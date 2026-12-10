@@ -19,4 +19,4 @@ source-data-transformer turns the cultural heritage spreadsheets of the Lynx Res
 
 - **[Code and tests](https://github.com/matteoLorenzini/source-data-transformer/wiki/Code-and-Tests)**: repository and package layout, tests.
 
-For a step-by-step guide in Italian, see the [tutorial](https://github.com/matteoLorenzini/source-data-transformer/blob/main/docs/tutorial.md).
+For a step-by-step guide, see the [tutorial](https://github.com/matteoLorenzini/source-data-transformer/blob/main/docs/tutorial.md).
