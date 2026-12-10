@@ -25,7 +25,7 @@ Spreadsheets are the right tool for data entry, but they cannot express that the
 | `artwork` | Ansaldi collection | `E22_Human-Made_Object`, `E36_Visual_Item` for photographs |
 | `artifacts` | Sperlonga catalogue records | `E18_Physical_Thing` and relations |
 | `us_sabaudia` | Sabaudia stratigraphic units (schede US) | `A8` stratigraphic units (CRMarchaeo) and relations |
-| `archival_magnani` | Archivio Storico Magnani | `E78_Curated_Holding` units and `E22` components, following the SARI archival unit model |
+| `archival_unit` | Archivio Storico Magnani | `E78_Curated_Holding` units and `E22` components, following the SARI archival unit model |
 
 New datasets are added with a configuration file in `config/datasets/`, an XSLT stylesheet and a YAML mapping; see [Running the transformation pipeline](https://github.com/matteoLorenzini/source-data-transformer/wiki/Running-the-Pipeline).
 
