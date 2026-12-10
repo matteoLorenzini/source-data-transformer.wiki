@@ -27,7 +27,7 @@ Spreadsheets are the right tool for data entry, but they cannot express that the
 | `us_sabaudia` | Sabaudia stratigraphic units (schede US) | `A8` stratigraphic units (CRMarchaeo) and relations |
 | `archival_magnani` | Archivio Storico Magnani | `E78_Curated_Holding` units and `E22` components, following the SARI archival unit model |
 
-New datasets are added with a configuration file in `config/datasets/`, an XSLT stylesheet and a YAML mapping; see [Running the transformation pipeline](https://github.com/matteoLorenzini/source-data-transformer/wiki/Transformation-Reference).
+New datasets are added with a configuration file in `config/datasets/`, an XSLT stylesheet and a YAML mapping; see [Running the transformation pipeline](https://github.com/matteoLorenzini/source-data-transformer/wiki/Running-the-Pipeline).
 
 ## Design goals
 
@@ -64,5 +64,5 @@ ResearchSpace (search, fields, timelines, images)
 ## Read next
 
 - [Problem and methodology](https://github.com/matteoLorenzini/source-data-transformer/wiki/Problem-and-Methodology): the harmonization problem, reconciliation and human review in detail.
-- [Running the transformation pipeline](https://github.com/matteoLorenzini/source-data-transformer/wiki/Transformation-Reference): setup, commands, outputs and stages.
+- [Running the transformation pipeline](https://github.com/matteoLorenzini/source-data-transformer/wiki/Running-the-Pipeline): setup, commands, outputs and stages.
 - [Italian tutorial](https://github.com/matteoLorenzini/source-data-transformer/blob/main/docs/tutorial.md): step-by-step guide.

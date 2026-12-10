@@ -30,4 +30,4 @@ Results depend on the input records, configured mappings, extraction output, reg
 - **[source-data-transformer](https://github.com/matteoLorenzini/source-data-transformer):** export, integration, reconciliation, enrichment, and RDF mapping.
 - **[entity-extraction](https://github.com/matteoLorenzini/entity-extraction):** extraction from free text and its JSON and timeline outputs.
 
-For setup, commands, outputs, and detailed stage behavior, continue to [Running the transformation pipeline](https://github.com/matteoLorenzini/source-data-transformer/wiki/Transformation-Reference).
+For setup, commands, outputs, and detailed stage behavior, continue to [Running the transformation pipeline](https://github.com/matteoLorenzini/source-data-transformer/wiki/Running-the-Pipeline).
