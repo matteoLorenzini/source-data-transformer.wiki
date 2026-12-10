@@ -12,7 +12,7 @@ cd source-data-transformer
 uv sync
 ```
 
-By default, [config/lynx.yaml](https://github.com/matteoLorenzini/source-data-transformer/blob/main/config/lynx.yaml) expects `lynx_dataset` next to this repository. Supply the configured source data and registries, or change the paths and dataset files to match your setup. For `--extract`, also install the separate [entity-extraction project](https://github.com/matteoLorenzini/entity-extraction) and set `paths.entity_extraction`. Private Google Sheets need credentials; the places stage can use a local GeoNames dump for coordinates.
+By default, [config/lynx.yaml](https://github.com/matteoLorenzini/source-data-transformer/blob/main/config/lynx.yaml) expects `lynx_dataset` next to this repository. Supply the configured source data and registries, or use [local configuration](https://github.com/matteoLorenzini/source-data-transformer/wiki/Configuration-and-Registries#local-configuration) to choose your own paths and dataset files. For `--extract`, also install the separate [entity-extraction project](https://github.com/matteoLorenzini/entity-extraction) and set `paths.entity_extraction`. Private Google Sheets need credentials; the places stage can use a local GeoNames dump for coordinates.
 
 ## Dependencies
 
