@@ -11,8 +11,9 @@ source-data-transformer turns the cultural heritage spreadsheets of the Lynx Res
 ## Use
 
 - **[Installation](https://github.com/matteoLorenzini/source-data-transformer/wiki/Installation)**: requirements, setup, and access to private Google Sheets.
-- **[Running the pipeline](https://github.com/matteoLorenzini/source-data-transformer/wiki/Running-the-Pipeline)**: the `lynx` command, its stages, and the results of a run.
-- **[Configuration and registries](https://github.com/matteoLorenzini/source-data-transformer/wiki/Configuration-and-Registries)**: project and dataset settings, and the files that keep identities stable.
+- **[Running the pipeline](https://github.com/matteoLorenzini/source-data-transformer/wiki/Running-the-Pipeline)**: everyday work with `lynx aggiorna`, `lynx stato` and `lynx pubblica`, the stages, and the results of a run.
+- **[Configuration and registries](https://github.com/matteoLorenzini/source-data-transformer/wiki/Configuration-and-Registries)**: where raw data, results and sources are set, project and dataset settings, and the files that keep identities stable.
+- **[Excavation data](https://github.com/matteoLorenzini/source-data-transformer/wiki/Excavation-Data)**: the Excel of the Schede US, the Harris Matrix, the excavation documentation.
 - Stages in detail: [Spreadsheet export](https://github.com/matteoLorenzini/source-data-transformer/wiki/Spreadsheet-Export), [Entity extraction](https://github.com/matteoLorenzini/source-data-transformer/wiki/Entity-Extraction), [Persons](https://github.com/matteoLorenzini/source-data-transformer/wiki/Persons), [XML to CIDOC-CRM RDF](https://github.com/matteoLorenzini/source-data-transformer/wiki/RDF-Mapping), [Places](https://github.com/matteoLorenzini/source-data-transformer/wiki/Places).
 
 ## Develop

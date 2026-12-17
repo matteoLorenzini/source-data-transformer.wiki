@@ -1,0 +1,32 @@
+# Excavation data
+
+The excavation records (Schede US) of the `stratigraphic_unit` dataset have three steps of their own, all run by `lynx aggiorna` when their inputs change: the Excel of the records becomes the CSV of the dataset, the Harris Matrix is built from the sequence relations, and the excavation documentation (photos, records, diaries) becomes web images, documents and RDF. The settings are in [stratigraphic_unit.yaml](https://github.com/matteoLorenzini/source-data-transformer/blob/main/config/datasets/stratigraphic_unit.yaml) ([Configuration](https://github.com/matteoLorenzini/source-data-transformer/wiki/Configuration-and-Registries)).
+
+## The Excel of the Schede US (`workbook:`)
+
+The records are kept in one Excel file with one sheet per trench (`US_data_SAS1`, `US_data_SAS3`, ...). When it changes, `lynx aggiorna` writes one `US_data_<trench>.csv` per sheet next to the CSV of `sources` (`lynx us-workbook` by hand):
+
+- `Unique_ID` first: kept for the US already in the CSV files, the next free numbers for new ones;
+- date cells that Excel read as month/day are written back as day/month;
+- "X" in *Naturale / Artificiale / Positiva / Negativa* becomes the word, as in the CSV;
+- the lists of US of the relations are tidied ("1090. 1077" -> "1090, 1077", "- 1058" -> "-1058");
+- sheets whose name does not start with `US_` (e.g. `Valori_predefiniti`) are skipped.
+
+The RDF has one file per trench and mapping, named after the trench: `a8_a2_SAS3.rdf`, `a8_a2_relations_SAS3.rdf`. Every US is named "US <number>" (primary appellation). The places of a US (area, saggio, ambiente, posizione, settore, quadrato) are places of its excavation (`P7_took_place_at`), inside the site (`P89_falls_within`).
+
+## Harris Matrix (`after: matrix: true`, `lynx matrix`)
+
+One Matrix per trench of each site, from the relations *posteriore a / anteriore a* of the records: transitive reduction, cycles reported as conflicts, phase bands, orthogonal lines. `matrix.rdf` holds the positions read by the page `lynx:matrix-scavo` of ResearchSpace, the sequence of every US (the US up to three relations above and below it, laid out on its own for the US page), and for every trench the set of its US, opened as a knowledge map by Thinking Frames. Relations between trenches are only listed in the report.
+
+## Excavation documentation (`after: documentation:`, `lynx documentation`)
+
+```yaml
+after:
+  documentation:
+    folders: [~/Scavo/Documentazione_SDMZ_2026, "~/Scavo/Documentazione_SDMZ_2026 (1)"]
+    site: site/2
+```
+
+Every file of the folders is linked to its US by its path: the US folder of a photograph (`Foto UUSS/1041/`, `1081-1082/`), the name of the diary photographs (`3008_25_09_2026.jpg`, which gives the date) and of the records (`Scheda_US_1041.pdf`); the finds `Materiali/RPT/<n>/` go to the US whose *Riferimenti materiali* list `RPT <n>`. What has no US goes to the site. Copies of the folder are merged; RAW files, `.hmcx`, `.xlsx` and a `.docx` with its PDF are skipped.
+
+The output, in `<output_dir>/documentation/latest/`: `immagini/` (reduced JPEG copies for digilib), `documenti/` (PDF/DOCX), `documentazione.rdf` (E36 images, also `rs:EX_Digital_Image` for the thumbnails, with the US photo as `rs:PX_has_main_representation`; E31 documents), `manifest.csv` and `report.md`. `lynx pubblica` gives the `rsync` commands that copy images and documents to the server.

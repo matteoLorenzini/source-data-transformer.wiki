@@ -9,6 +9,7 @@
 - [Installation](https://github.com/matteoLorenzini/source-data-transformer/wiki/Installation)
 - [Running the pipeline](https://github.com/matteoLorenzini/source-data-transformer/wiki/Running-the-Pipeline)
 - [Configuration and registries](https://github.com/matteoLorenzini/source-data-transformer/wiki/Configuration-and-Registries)
+- [Excavation data](https://github.com/matteoLorenzini/source-data-transformer/wiki/Excavation-Data)
 
 **Stages**
 1. [Spreadsheet export](https://github.com/matteoLorenzini/source-data-transformer/wiki/Spreadsheet-Export)
