@@ -30,3 +30,28 @@ after:
 Every file of the folders is linked to its US by its path: the US folder of a photograph (`Foto UUSS/1041/`, `1081-1082/`), the name of the diary photographs (`3008_25_09_2026.jpg`, which gives the date) and of the records (`Scheda_US_1041.pdf`); the finds `Materiali/RPT/<n>/` go to the US whose *Riferimenti materiali* list `RPT <n>`. What has no US goes to the site. Copies of the folder are merged; RAW files, `.hmcx`, `.xlsx` and a `.docx` with its PDF are skipped.
 
 The output, in `<output_dir>/documentation/latest/`: `immagini/` (reduced JPEG copies for digilib), `documenti/` (PDF/DOCX), `documentazione.rdf` (E36 images, also `rs:EX_Digital_Image` for the thumbnails, with the US photo as `rs:PX_has_main_representation`; E31 documents), `manifest.csv` and `report.md`. `lynx pubblica` gives the `rsync` commands that copy images and documents to the server.
+
+## WebGIS layers (`after: gis:`, `lynx gis`)
+
+The WebGIS of the excavation (ResearchSpace page *WebGIS dello scavo*, app `assets/webgis` of lynx-app) shows the US
+of a site with the trenches, the US polygons, the points and the orthophotos. The layers are listed once in
+`config/datasets/stratigraphic_unit.yaml` (a commented example is there):
+
+```yaml
+after:
+  gis:
+    site: site/2
+    crs: EPSG:3004                 # Monte Mario / Italy zone 2 (also 3003, 32632, 32633, 25833, 6708, 7792, 4326; others with proj4:)
+    layers:
+      - {name: Saggi, file: ${lynx_dataset}/raw_data/Sabaudia_Project/gis/saggi.shp, kind: saggi, field: SAGGIO}
+      - {name: Unità stratigrafiche, file: ${lynx_dataset}/raw_data/Sabaudia_Project/gis/us.shp, kind: us, field: US}
+      - {name: Punti quotati, file: ${lynx_dataset}/raw_data/Sabaudia_Project/gis/punti.shp, kind: punti, field: US}
+      - {name: Ortofoto, file: ${lynx_dataset}/raw_data/Sabaudia_Project/gis/ortofoto.tif, kind: raster}
+```
+
+- `kind`: `saggi` (field = trench name), `us` and `punti` (field = US number, as in the Schede US), `altro`, `raster`
+  (GeoTIFF, better Cloud Optimized, or JPG/PNG with its world file).
+- `lynx aggiorna` runs `lynx gis` when a file (or its .dbf, .prj, world file) changes and writes
+  `output_data/gis/site-2/` (`layers.json` and one GeoJSON per vector layer, coordinates left in `crs`).
+- `lynx pubblica` prints the `rsync` command that copies the folder to `server: gis:` (`runtime-data/assets/gis/`).
+- No GIS library is needed: the shapefile reader is built in. A wrong `field` makes `lynx gis` list the fields of the file.
