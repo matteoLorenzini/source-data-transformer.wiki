@@ -54,4 +54,7 @@ after:
 - `lynx aggiorna` runs `lynx gis` when a file (or its .dbf, .prj, world file) changes and writes
   `output_data/gis/site-2/` (`layers.json` and one GeoJSON per vector layer, coordinates left in `crs`).
 - `lynx pubblica` prints the `rsync` command that copies the folder to `server: gis:` (`runtime-data/assets/gis/`).
-- No GIS library is needed: the shapefile reader is built in. A wrong `field` makes `lynx gis` list the fields of the file.
+- Files: shapefile, GeoPackage (`.gpkg`: vector layers, and raster tiles for orthophotos) or GeoJSON. A GeoPackage
+  with more layers needs `layer:` (its name as in QGIS) and carries its own reference system.
+- `lynx gis --mostra scavo.gpkg` lists layers, reference system and fields with an example value.
+- No GIS library is needed: the readers are built in. A wrong `field` makes `lynx gis` list the fields of the layer.
