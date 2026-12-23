@@ -51,6 +51,8 @@ after:
 
 - `kind`: `saggi` (field = trench name), `us` and `punti` (field = US number, as in the Schede US), `altro`, `raster`
   (GeoTIFF, better Cloud Optimized, or JPG/PNG with its world file).
+- `transparent_white: 240` on a raster hides the pixels with red, green and blue all at 240 or more (the white
+  background of drone mosaics and scanned drawings; 205 also hides the grey of the paper of a drawing).
 - `lynx aggiorna` runs `lynx gis` when a file (or its .dbf, .prj, world file) changes and writes
   `output_data/gis/site-2/` (`layers.json` and one GeoJSON per vector layer, coordinates left in `crs`).
 - `lynx pubblica` prints the `rsync` command that copies the folder to `server: gis:` (`runtime-data/assets/gis/`).
